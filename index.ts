@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import cors from "cors";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
@@ -12,6 +13,11 @@ import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 
 import "dotenv/config";
 import session from "express-session";
+
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING ||
+  "mongodb://127.0.0.1:27017/kambaz";
+mongoose.connect(CONNECTION_STRING);
 
 const app = express();
 
@@ -37,7 +43,7 @@ app.use(express.json());
 Lab5(app);
 Hello(app);
 
-UserRoutes(app, db);
+UserRoutes(app);
 CourseRoutes(app, db);
 ModuleRoutes(app, db);
 AssignmentRoutes(app, db);
