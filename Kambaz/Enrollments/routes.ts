@@ -1,6 +1,6 @@
 import EnrollmentsDao from "./dao";
-export default function EnrollmentRoutes(app, db) {
-  const dao = EnrollmentsDao(db);
+export default function EnrollmentRoutes(app) {
+  const dao = EnrollmentsDao();
   const resolveUserId = (req, res) => {
     const { userId } = req.params;
     if (userId !== "current") {
