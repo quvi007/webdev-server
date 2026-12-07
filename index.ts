@@ -10,6 +10,8 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import AttemptRoutes from "./Kambaz/Attempts/routes";
 
 import "dotenv/config";
 import session from "express-session";
@@ -52,5 +54,7 @@ CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app);
 EnrollmentRoutes(app);
+QuizRoutes(app);
+AttemptRoutes(app);
 
 app.listen(process.env.PORT || 4000);

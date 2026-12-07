@@ -1,4 +1,5 @@
 import ModulesDao from "./dao";
+import { requireFaculty } from "../auth";
 
 export default function ModuleRoutes(app) {
   const dao = ModulesDao();
@@ -27,7 +28,7 @@ export default function ModuleRoutes(app) {
     res.send(status);
   };
   app.get("/api/courses/:courseId/modules", findModulesForCourse);
-  app.post("/api/courses/:courseId/modules", createModuleForCourse);
-  app.delete("/api/modules/:moduleId", deleteModule);
-  app.put("/api/modules/:moduleId", updateModule);
+  app.post("/api/courses/:courseId/modules", requireFaculty, createModuleForCourse);
+  app.delete("/api/modules/:moduleId", requireFaculty, deleteModule);
+  app.put("/api/modules/:moduleId", requireFaculty, updateModule);
 }

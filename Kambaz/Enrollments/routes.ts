@@ -1,17 +1,24 @@
 import EnrollmentsDao from "./dao";
+import { currentUserOf, isFaculty } from "../auth";
 export default function EnrollmentRoutes(app) {
   const dao = EnrollmentsDao();
+  // Turns ":userId" into a real id. "current" means the signed-in user.
+  // You must be signed in, and only faculty/admin may act on someone else.
   const resolveUserId = (req, res) => {
-    const { userId } = req.params;
-    if (userId !== "current") {
-      return userId;
-    }
-    const currentUser = req.session["currentUser"];
+    const currentUser = currentUserOf(req);
     if (!currentUser) {
       res.sendStatus(401);
       return null;
     }
-    return currentUser._id;
+    const { userId } = req.params;
+    if (userId === "current" || userId === currentUser._id) {
+      return currentUser._id;
+    }
+    if (isFaculty(currentUser) || currentUser.role === "ADMIN") {
+      return userId;
+    }
+    res.sendStatus(403);
+    return null;
   };
   const findEnrollmentsForUser = async (req, res) => {
     const userId = resolveUserId(req, res);
